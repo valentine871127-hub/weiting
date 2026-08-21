@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>葦庭專屬 💌 老闆的約會審批單</title>
+  <title>葦庭專屬 💌 老闆的約會審批單 ⭐</title>
   <!-- 載入質感字體與彩帶特效庫 -->
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -19,12 +19,29 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 40%, #e8dff5 100%);
+      background: linear-gradient(135deg, #fff2f5 0%, #ffe5ec 35%, #ffd6e0 70%, #fce4ec 100%);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 16px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 漂浮星芒背景動畫 */
+    .bg-star {
+      position: fixed;
+      color: #ffb703;
+      font-size: 1.2rem;
+      pointer-events: none;
+      animation: floatStar 4s ease-in-out infinite alternate;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    @keyframes floatStar {
+      0% { transform: translateY(0px) rotate(0deg) scale(0.8); opacity: 0.35; }
+      100% { transform: translateY(-22px) rotate(30deg) scale(1.15); opacity: 0.9; }
     }
 
     .app-card {
@@ -33,7 +50,7 @@
       background: #ffffff;
       border-radius: 36px;
       padding: 28px 20px;
-      box-shadow: 0 20px 45px rgba(255, 107, 129, 0.22);
+      box-shadow: 0 22px 50px rgba(255, 154, 162, 0.3);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -41,6 +58,28 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      z-index: 1;
+    }
+
+    /* 右上角星星人小吉祥物 (反戴帽子條紋款) */
+    .starman-mini {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      animation: mascotFloat 3s ease-in-out infinite;
+      z-index: 10;
+      transition: transform 0.2s;
+    }
+    .starman-mini:active {
+      transform: scale(1.25) rotate(12deg);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
     }
 
     .step {
@@ -61,20 +100,14 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .gif-container {
-      width: 145px;
-      height: 145px;
-      margin: 0 auto 12px auto;
+    /* 星星人主圖容器 */
+    .starman-hero {
+      width: 155px;
+      height: 155px;
+      margin: 0 auto 10px auto;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .gif-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 20px;
     }
 
     h1 {
@@ -93,8 +126,8 @@
 
     .badge {
       display: inline-block;
-      background: #ffe0e6;
-      color: #ff477e;
+      background: #ffe3e8;
+      color: #ff4d6d;
       font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 12px;
@@ -105,35 +138,37 @@
     /* 按鈕樣式 */
     .btn-group {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       justify-content: center;
       align-items: center;
       width: 100%;
       margin-top: 15px;
       position: relative;
-      min-height: 75px;
+      min-height: 85px;
     }
 
     .btn {
       border: none;
       outline: none;
-      padding: 13px 26px;
-      font-size: 1.05rem;
+      padding: 13px 22px;
+      font-size: 1rem;
       font-weight: 700;
       border-radius: 50px;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+      white-space: nowrap;
     }
 
     .btn-yes {
-      background: #ff477e;
+      background: #ff4d6d;
       color: white;
-      box-shadow: 0 8px 20px rgba(255, 71, 126, 0.4);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+      position: relative;
+      z-index: 2;
     }
 
     .btn-yes:hover, .btn-yes:active {
-      background: #ff2a66;
-      transform: scale(1.05);
+      background: #e63956;
     }
 
     .btn-no {
@@ -141,22 +176,22 @@
       color: #747d8c;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
       position: relative;
+      z-index: 1;
       transition: all 0.18s ease;
-      white-space: nowrap;
     }
 
     .btn-full {
       width: 100%;
-      background: #ff477e;
+      background: #ff4d6d;
       color: white;
       padding: 13px;
       margin-top: auto;
       border-radius: 50px;
-      box-shadow: 0 8px 20px rgba(255, 71, 126, 0.35);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
     }
 
     .btn-full:hover {
-      background: #ff2a66;
+      background: #e63956;
     }
 
     /* 選項卡片 Grid */
@@ -191,10 +226,10 @@
 
     .option-card.selected {
       background: #fff0f3;
-      border-color: #ff477e;
-      color: #ff477e;
+      border-color: #ff4d6d;
+      color: #ff4d6d;
       transform: translateY(-2px);
-      box-shadow: 0 5px 12px rgba(255, 71, 126, 0.15);
+      box-shadow: 0 5px 12px rgba(255, 77, 109, 0.15);
     }
 
     .option-card .emoji {
@@ -217,7 +252,7 @@
       margin-top: 2px;
     }
     .option-card.selected .time-desc {
-      color: #ff7597;
+      color: #ff758f;
     }
 
     /* 輸入區塊 */
@@ -249,14 +284,14 @@
     }
 
     .input-box input:focus {
-      border-color: #ff477e;
+      border-color: #ff4d6d;
       background: white;
     }
 
     /* 總結收據卡片 */
     .receipt {
-      background: #fff5f7;
-      border: 2px dashed #ffb3c6;
+      background: #fff8f9;
+      border: 2px dashed #ffccd5;
       border-radius: 20px;
       padding: 16px 18px;
       width: 100%;
@@ -282,7 +317,7 @@
     }
 
     .receipt-val {
-      color: #ff477e;
+      color: #ff4d6d;
       font-weight: 700;
       max-width: 62%;
       text-align: right;
@@ -306,29 +341,117 @@
 </head>
 <body>
 
+  <!-- 背景漂浮星星裝飾 -->
+  <div class="bg-star" style="top: 10%; left: 8%; animation-delay: 0s;">⭐</div>
+  <div class="bg-star" style="top: 22%; right: 10%; animation-delay: 1.2s; font-size: 1.5rem;">✨</div>
+  <div class="bg-star" style="top: 72%; left: 10%; animation-delay: 0.8s; font-size: 1.4rem;">🌟</div>
+  <div class="bg-star" style="top: 86%; right: 8%; animation-delay: 2s;">⭐</div>
+
   <div class="app-card">
-    <!-- Step 1: 專屬邀約 (老闆的約會審批單) -->
+    <!-- 右上角可愛星星人吉祥物 (反戴藍色棒球帽＋小雀斑) -->
+    <div class="starman-mini" onclick="starMascotClick()" title="點我灑星星 ⭐">
+      <svg width="48" height="48" viewBox="0 0 100 100">
+        <!-- 毛絨黃色頭部輪廓 -->
+        <circle cx="50" cy="55" r="35" fill="#FFEAA7"/>
+        <!-- 藍色反戴帽子 -->
+        <path d="M 22 46 C 22 25 78 25 78 46 Z" fill="#3867D6"/>
+        <!-- 帽簷與星星尾巴 -->
+        <path d="M 40 25 Q 50 16 60 25 Z" fill="#2D55B4"/>
+        <polygon points="50,4 53,11 60,11 55,15 57,22 50,18 43,22 45,15 40,11 47,11" fill="#FFD166"/>
+        <!-- 臉部 -->
+        <ellipse cx="50" cy="62" rx="26" ry="24" fill="#FFA570"/>
+        <!-- 大眼睛 -->
+        <circle cx="41" cy="58" r="4.5" fill="#2d3436"/>
+        <circle cx="59" cy="58" r="4.5" fill="#2d3436"/>
+        <circle cx="39.5" cy="56.5" r="1.5" fill="#FFF"/>
+        <circle cx="57.5" cy="56.5" r="1.5" fill="#FFF"/>
+        <!-- 側臉小黑星刺青與雀斑 -->
+        <polygon points="69,57 70.5,60 74,60 71.5,62 72.5,65 69,63 65.5,65 66.5,62 64,60 67.5,60" fill="#2d3436"/>
+        <circle cx="35" cy="64" r="0.8" fill="#2d3436"/>
+        <circle cx="33" cy="66" r="0.8" fill="#2d3436"/>
+        <!-- 腮紅與微笑 -->
+        <ellipse cx="32" cy="64" rx="4.5" ry="2.8" fill="#FF6B8B" opacity="0.8"/>
+        <ellipse cx="68" cy="64" rx="4.5" ry="2.8" fill="#FF6B8B" opacity="0.8"/>
+        <path d="M 46 68 Q 50 72 54 68" fill="none" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Step 1: 專屬邀約 (愛心條紋毛衣款星星人) -->
     <div class="step active" id="step1">
-      <div class="gif-container">
-        <img src="https://media.tenor.com/al4XjhHpu3AAAAC/bubu-dudu-bubududu.gif" alt="Cute Bear Asking">
+      <div class="starman-hero">
+        <svg width="145" height="145" viewBox="0 0 120 120">
+          <!-- 光環底色 -->
+          <circle cx="60" cy="62" r="48" fill="#FFF0F3" stroke="#FFCCD5" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- 毛絨黃色小精靈頭 -->
+          <circle cx="60" cy="52" r="32" fill="#FFEAA7"/>
+          <!-- 藍色反戴帽子 -->
+          <path d="M 32 44 C 32 20 88 20 88 44 Z" fill="#3867D6"/>
+          <path d="M 52 22 Q 60 14 68 22 Z" fill="#2D55B4"/>
+          <!-- 頂端星星 -->
+          <polygon points="60,6 63,12 69,12 64,16 66,22 60,18 54,22 56,16 51,12 57,12" fill="#FFD166"/>
+          <!-- 圓圓粉嫩臉蛋 -->
+          <ellipse cx="60" cy="58" rx="24" ry="22" fill="#FFA570"/>
+          <!-- 條紋毛衣身體 -->
+          <path d="M 38 78 C 38 74 82 74 82 78 L 86 104 C 86 108 34 108 34 104 Z" fill="#FFFFFF" stroke="#3867D6" stroke-width="2"/>
+          <line x1="36" y1="84" x2="84" y2="84" stroke="#3867D6" stroke-width="2.5"/>
+          <line x1="35" y1="92" x2="85" y2="92" stroke="#3867D6" stroke-width="2.5"/>
+          <line x1="34" y1="100" x2="86" y2="100" stroke="#3867D6" stroke-width="2.5"/>
+          <!-- 胸前紅色愛心 -->
+          <path d="M 60 86 C 56 80 48 82 48 87 C 48 92 60 98 60 98 C 60 98 72 92 72 87 C 72 82 64 80 60 86 Z" fill="#FF4D6D"/>
+          <!-- 大眼睛與高光 -->
+          <circle cx="51" cy="54" r="5" fill="#2d3436"/>
+          <circle cx="69" cy="54" r="5" fill="#2d3436"/>
+          <circle cx="49.5" cy="52.5" r="1.8" fill="#FFF"/>
+          <circle cx="67.5" cy="52.5" r="1.8" fill="#FFF"/>
+          <!-- 臉頰黑星刺青與腮紅 -->
+          <polygon points="78,54 79.5,57 82.5,57 80,59 81,62 78,60 75,62 76,59 73.5,57 76.5,57" fill="#2d3436"/>
+          <ellipse cx="43" cy="60" rx="4.5" ry="3" fill="#FF6B8B" opacity="0.85"/>
+          <ellipse cx="77" cy="60" rx="4.5" ry="3" fill="#FF6B8B" opacity="0.85"/>
+          <!-- 微笑 -->
+          <path d="M 56 64 Q 60 68 64 64" fill="none" stroke="#2d3436" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
       </div>
-      <div class="badge">💼 專屬員工福利提案</div>
+      <div class="badge">💼 星星人浪漫審批單 ⭐</div>
       <h1>葦庭，要跟老闆約會嗎？</h1>
       <p class="subtitle">這次保證嚴格控管工時，不准通宵！🥺</p>
       
       <div class="btn-group">
-        <button class="btn btn-yes" id="yesBtn" onclick="nextStep(2)">好呀！接受約會 ❤️</button>
+        <button class="btn btn-yes" id="yesBtn" onclick="handleYesClick()">好呀！接受約會 ❤️</button>
         <button class="btn btn-no" id="noBtn">退件不約 😢</button>
       </div>
     </div>
 
-    <!-- Step 2: 犒賞美食 -->
+    <!-- Step 2: 犒賞美食 (抱著許願蠟燭與蛋糕帽星星人 Make a Wish) -->
     <div class="step" id="step2">
-      <div class="gif-container">
-        <img src="https://media.tenor.com/Zpvdj7Wq_pQAAAAC/dudu-bubu.gif" alt="Hungry Bear">
+      <div class="starman-hero">
+        <svg width="145" height="145" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="#FFF9E6" stroke="#FFEAA7" stroke-width="2"/>
+          <!-- 紅白螺旋許願大蠟燭 -->
+          <path d="M 28 35 L 50 35 L 50 110 L 28 110 Z" fill="#FFFFFF" stroke="#FFA570" stroke-width="2"/>
+          <path d="M 28 45 Q 39 52 50 45 L 50 60 Q 39 67 28 60 Z" fill="#FF6B6B"/>
+          <path d="M 28 75 Q 39 82 50 75 L 50 90 Q 39 97 28 90 Z" fill="#FF6B6B"/>
+          <!-- 蠟燭融化糖霜頂部與星星火焰 (MAKE A WISH) -->
+          <path d="M 25 35 Q 39 42 53 35 Q 50 28 39 28 Q 28 28 25 35 Z" fill="#FFEAA7"/>
+          <polygon points="39,8 43,18 52,18 45,23 48,32 39,26 30,32 33,23 26,18 35,18" fill="#FFD166" stroke="#FFA502" stroke-width="1.5"/>
+          <!-- 抱著蠟燭的星星人 -->
+          <ellipse cx="68" cy="70" rx="20" ry="24" fill="#FFA570"/>
+          <!-- 頭上戴著生日蛋糕帽子 (HAPPY) -->
+          <path d="M 52 46 C 52 38 84 38 84 46 L 86 54 L 50 54 Z" fill="#FFFFFF" stroke="#FF6B8B" stroke-width="1.5"/>
+          <path d="M 50 46 Q 68 38 86 46" fill="none" stroke="#FF4D6D" stroke-width="4"/>
+          <!-- 蛋糕帽頂的小星星 -->
+          <polygon points="80,24 82,29 87,29 83,32 85,37 80,34 75,37 77,32 73,29 78,29" fill="#FFD166"/>
+          <!-- 呆萌圓眼睛與腮紅 -->
+          <circle cx="62" cy="58" r="4.5" fill="#2d3436"/>
+          <circle cx="76" cy="60" r="4.5" fill="#2d3436"/>
+          <circle cx="60.5" cy="56.5" r="1.5" fill="#FFF"/>
+          <circle cx="74.5" cy="58.5" r="1.5" fill="#FFF"/>
+          <ellipse cx="78" cy="68" rx="4.5" ry="3" fill="#FF6B8B" opacity="0.9"/>
+          <!-- 抱抱小手手 -->
+          <ellipse cx="50" cy="72" rx="7" ry="5" fill="#FFA570" stroke="#E67E42" stroke-width="1.5"/>
+        </svg>
       </div>
-      <div class="badge">🍽️ 能量補給站</div>
-      <h1>極限上班辛苦了，想吃什麼？</h1>
+      <div class="badge">🍽️ 能量補給站 ⭐</div>
+      <h1>上班辛苦了，想吃什麼？</h1>
       <p class="subtitle">老闆安排，挑妳想吃的～（可複選）</p>
 
       <div class="options-grid">
@@ -355,12 +478,40 @@
       <button class="btn btn-full" onclick="nextStep(3)">下一步：挑約會行程 💖</button>
     </div>
 
-    <!-- Step 3: 吃飽去哪裡 (8 個專屬放鬆選項) -->
+    <!-- Step 3: 吃飽去哪裡 (薄荷綠雨衣 No Fear 款星星人) -->
     <div class="step" id="step3">
-      <div class="gif-container">
-        <img src="https://media.tenor.com/Y7vWdI7g0l8AAAAC/bubu-dudu.gif" alt="Activity Bear">
+      <div class="starman-hero">
+        <svg width="145" height="145" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="#E8F8F5" stroke="#A3E4D7" stroke-width="2"/>
+          <!-- 黃色毛絨頭部底輪廓 -->
+          <circle cx="60" cy="52" r="30" fill="#FFEAA7"/>
+          <!-- 尖尖雨帽與頂部星星標籤 -->
+          <path d="M 60 10 L 84 50 L 36 50 Z" fill="#7BED9F" opacity="0.75" stroke="#2ED573" stroke-width="2"/>
+          <polygon points="68,8 70,12 75,12 71,15 73,20 68,17 63,20 65,15 61,12 66,12" fill="#FFD166"/>
+          <!-- 藍色鴨舌帽簷 -->
+          <path d="M 40 44 Q 60 32 80 44 Z" fill="#1E90FF"/>
+          <!-- 臉蛋與大眼淚汪汪表情 -->
+          <ellipse cx="60" cy="56" rx="22" ry="20" fill="#FFA570"/>
+          <circle cx="51" cy="54" r="5" fill="#2d3436"/>
+          <circle cx="69" cy="54" r="5" fill="#2d3436"/>
+          <path d="M 49 51 L 52 51 L 51 55 Z" fill="#FFF"/>
+          <path d="M 67 51 L 70 51 L 69 55 Z" fill="#FFF"/>
+          <!-- 淚滴 -->
+          <path d="M 72 58 C 72 56 75 56 75 58 C 75 60 72 63 72 63 C 72 63 69 60 69 58 C 69 56 72 56 72 58 Z" fill="#70A1FF"/>
+          <!-- 腮紅 -->
+          <ellipse cx="43" cy="60" rx="5" ry="3.5" fill="#FF6B8B" opacity="0.85"/>
+          <ellipse cx="77" cy="60" rx="5" ry="3.5" fill="#FF6B8B" opacity="0.85"/>
+          <path d="M 57 63 Q 60 61 63 63" fill="none" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/>
+          <!-- 薄荷綠透明斗篷雨衣 (No Fear) -->
+          <path d="M 30 70 L 90 70 L 100 102 L 20 102 Z" fill="#7BED9F" opacity="0.75" stroke="#2ED573" stroke-width="2"/>
+          <circle cx="60" cy="78" r="3.5" fill="#1E90FF"/>
+          <circle cx="60" cy="90" r="3.5" fill="#1E90FF"/>
+          <!-- 黃色小毛絨腳腳 -->
+          <ellipse cx="48" cy="106" rx="8" ry="5" fill="#FFEAA7"/>
+          <ellipse cx="72" cy="106" rx="8" ry="5" fill="#FFEAA7"/>
+        </svg>
       </div>
-      <div class="badge">🎡 放鬆充電行程</div>
+      <div class="badge">🎡 放鬆充電行程 ⭐</div>
       <h1>吃飽後想去哪裡放鬆？</h1>
       <p class="subtitle">挑選妳喜歡的舒壓節奏（可複選）</p>
 
@@ -394,12 +545,34 @@
       <button class="btn btn-full" onclick="nextStep(4)">下一步：敲定時間 💖</button>
     </div>
 
-    <!-- Step 4: 工時嚴格控管 (可複選卡片) -->
+    <!-- Step 4: 工時嚴格控管 (插著鉛筆看行程的 Miss U 款星星人) -->
     <div class="step" id="step4">
-      <div class="gif-container">
-        <img src="https://media.tenor.com/f_sL1o0gQ7UAAAAC/love-you.gif" alt="Time Bear">
+      <div class="starman-hero">
+        <svg width="145" height="145" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="#FFF3E0" stroke="#FFE0B2" stroke-width="2"/>
+          <!-- 黃色水滴尖帽子 (插著小鉛筆) -->
+          <path d="M 60 14 C 76 34 88 46 84 76 C 80 94 68 100 50 100 C 34 100 24 94 24 76 C 24 46 44 34 60 14 Z" fill="#FFC048" stroke="#FFA502" stroke-width="2.5"/>
+          <!-- 筆 -->
+          <rect x="22" y="40" width="16" height="5" transform="rotate(-30 22 40)" fill="#70A1FF"/>
+          <polygon points="18,48 24,44 22,50" fill="#FFA502"/>
+          <!-- 臉蛋與期待眼神 -->
+          <ellipse cx="66" cy="58" rx="20" ry="20" fill="#FFA570"/>
+          <circle cx="60" cy="54" r="5" fill="#2d3436"/>
+          <circle cx="76" cy="54" r="5" fill="#2d3436"/>
+          <circle cx="58.5" cy="52.5" r="1.8" fill="#FFF"/>
+          <circle cx="74.5" cy="52.5" r="1.8" fill="#FFF"/>
+          <!-- 腮紅手繪痕跡 -->
+          <ellipse cx="52" cy="60" rx="5" ry="3.5" fill="#FF6B8B" opacity="0.85"/>
+          <ellipse cx="82" cy="60" rx="5" ry="3.5" fill="#FF6B8B" opacity="0.85"/>
+          <!-- 手裡拿著行程筆記紙 (PLAN / ⏰) -->
+          <polygon points="46,72 80,68 84,98 50,102" fill="#E8F8F5" stroke="#2ED573" stroke-width="1.5"/>
+          <line x1="54" y1="78" x2="74" y2="75" stroke="#2ED573" stroke-width="2"/>
+          <line x1="55" y1="86" x2="76" y2="83" stroke="#2ED573" stroke-width="2"/>
+          <!-- 坐在粉色軟墊上 (I'M HERE) -->
+          <ellipse cx="55" cy="106" rx="35" ry="8" fill="#FF7675" opacity="0.75"/>
+        </svg>
       </div>
-      <div class="badge">⏰ 約會工時嚴格審批</div>
+      <div class="badge">⏰ 約會工時嚴格審批 ⭐</div>
       <h1>哪一天妳最方便？</h1>
       <p class="subtitle">紹瑋保證：一定讓妳睡飽、不熬夜！</p>
 
@@ -438,10 +611,33 @@
       <button class="btn btn-full" onclick="finishPlan()">審批通過，生成行程單 🎉</button>
     </div>
 
-    <!-- Step 5: 完成慶祝 (微醺放空專屬特權) -->
+    <!-- Step 5: 完成慶祝 (魔法星星棒款星星人) -->
     <div class="step" id="step5">
-      <div class="gif-container">
-        <img src="https://media.tenor.com/aKk_DskYhX0AAAAC/bubu-dudu-kiss.gif" alt="Celebration Bear">
+      <div class="starman-hero">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="#FFF0F5" stroke="#FFD1DC" stroke-width="2"/>
+          <!-- 星星魔術帽 (紅綠撞色與星星頂) -->
+          <path d="M 60 12 L 80 44 L 40 44 Z" fill="#FF4757" stroke="#FFA502" stroke-width="2"/>
+          <path d="M 40 44 Q 60 38 80 44 L 80 48 Q 60 42 40 48 Z" fill="#FFA502"/>
+          <polygon points="60,4 63,10 69,10 64,14 66,20 60,16 54,20 56,14 51,10 57,10" fill="#FFD166"/>
+          <!-- 萌萌大臉 -->
+          <ellipse cx="60" cy="62" rx="26" ry="24" fill="#FFA570"/>
+          <!-- 開心瞇瞇笑眼 -->
+          <path d="M 46 58 Q 52 52 58 58" fill="none" stroke="#2d3436" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 68 58 Q 74 52 80 58" fill="none" stroke="#2d3436" stroke-width="3" stroke-linecap="round"/>
+          <!-- 大腮紅與大微笑 -->
+          <ellipse cx="43" cy="66" rx="6" ry="4" fill="#FF6B8B" opacity="0.9"/>
+          <ellipse cx="83" cy="66" rx="6" ry="4" fill="#FF6B8B" opacity="0.9"/>
+          <path d="M 54 68 Q 60 76 66 68" fill="none" stroke="#2d3436" stroke-width="3" stroke-linecap="round"/>
+          <!-- 手持高舉魔法星星棒 (閃閃發光) -->
+          <line x1="86" y1="72" x2="98" y2="46" stroke="#8A583C" stroke-width="3"/>
+          <polygon points="98,34 102,42 110,42 104,47 107,55 98,50 90,55 93,47 87,42 95,42" fill="#FFD166" stroke="#FFA502" stroke-width="1.5"/>
+          <!-- 吊帶彩虹褲衣服 -->
+          <path d="M 40 82 L 80 82 L 84 108 L 36 108 Z" fill="#FFFFFF" stroke="#3867D6" stroke-width="2"/>
+          <line x1="48" y1="82" x2="48" y2="108" stroke="#FF4757" stroke-width="3"/>
+          <line x1="60" y1="82" x2="60" y2="108" stroke="#2ED573" stroke-width="3"/>
+          <line x1="72" y1="82" x2="72" y2="108" stroke="#1E90FF" stroke-width="3"/>
+        </svg>
       </div>
       <h1>約會申請審核通過！🎉</h1>
       <p class="subtitle">本次約會由紹瑋親自接待與照顧 ❤️</p>
@@ -464,7 +660,7 @@
           <span class="receipt-val" id="resTime">老闆全包安排</span>
         </div>
         <div class="perk-box">
-          🎁 本次約會附贈：專屬特權「逃離地球・微醺吹風放空計劃」1 次
+          🎁 本次約會附贈：專屬特權「逃離地球・微醺吹風放空計劃」1 次 ⭐
         </div>
       </div>
 
@@ -475,9 +671,50 @@
   <script>
     const planData = { food: [], activity: [], date: '', time: [] };
 
-    // 躲避按鈕設定 (針對葦庭特製逗趣台詞)
-    const noBtn = document.getElementById('noBtn');
+    // --- 點擊右上角星星人彩蛋 ---
+    function starMascotClick() {
+      confetti({
+        particleCount: 25,
+        spread: 60,
+        shapes: ['star'],
+        colors: ['#FFD166', '#FF758F', '#FFA570']
+      });
+    }
+
+    // --- 「好呀」按鈕閃避 2 次機制 ---
+    let yesDodgeCount = 0;
     const yesBtn = document.getElementById('yesBtn');
+
+    function handleYesClick() {
+      if (yesDodgeCount === 0) {
+        // 第 1 次點擊：閃開跳走
+        yesDodgeCount++;
+        yesBtn.innerText = '這麼急著約？😏';
+        const x = (Math.random() > 0.5 ? 1 : -1) * (50 + Math.random() * 50);
+        const y = (Math.random() - 0.5) * 60;
+        yesBtn.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
+      } else if (yesDodgeCount === 1) {
+        // 第 2 次點擊：再次閃開跳走，隨後自動歸位解鎖
+        yesDodgeCount++;
+        yesBtn.innerText = '這麼想跟老闆約會呀😆';
+        const x = (Math.random() > 0.5 ? 1 : -1) * (60 + Math.random() * 50);
+        const y = (Math.random() - 0.5) * 70;
+        yesBtn.style.transform = `translate(${x}px, ${y}px) scale(1.1)`;
+
+        // 0.45 秒後歸位並呈現高亮可點擊狀態
+        setTimeout(() => {
+          yesBtn.innerText = '好啦！接受約會 ❤️';
+          yesBtn.style.transform = 'translate(0px, 0px) scale(1.12)';
+          yesBtn.style.boxShadow = '0 10px 25px rgba(255, 77, 109, 0.6)';
+        }, 450);
+      } else {
+        // 第 3 次點擊：順利進入下一步
+        nextStep(2);
+      }
+    }
+
+    // --- 「不要」按鈕永遠逃跑機制 ---
+    const noBtn = document.getElementById('noBtn');
     let noCount = 0;
     const hints = [
       '退件無效！😏',
@@ -491,14 +728,10 @@
     function dodgeNo() {
       noCount++;
       noBtn.innerText = hints[noCount % hints.length];
-      
-      // 放大「好呀」按鈕
-      const scale = Math.min(1 + (noCount * 0.15), 1.75);
-      yesBtn.style.transform = `scale(${scale})`;
 
       // 隨機移動「不要」按鈕
-      const x = (Math.random() - 0.5) * 200;
-      const y = (Math.random() - 0.5) * 140;
+      const x = (Math.random() - 0.5) * 180;
+      const y = (Math.random() - 0.5) * 120;
       noBtn.style.transform = `translate(${x}px, ${y}px)`;
     }
 
@@ -525,7 +758,7 @@
       }
     }
 
-    // 結算與發射彩帶
+    // 結算與發射金色星星彩帶
     function finishPlan() {
       planData.date = document.getElementById('dateInput').value || '隨時都可以';
 
@@ -536,20 +769,40 @@
 
       nextStep(5);
 
-      // 狂灑彩帶特效
-      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      // 灑落浪漫星星彩帶雨特效
+      confetti({
+        particleCount: 110,
+        spread: 80,
+        origin: { y: 0.6 },
+        shapes: ['star', 'circle'],
+        colors: ['#FFD166', '#FF758F', '#FFA570', '#74B9FF']
+      });
       setTimeout(() => {
-        confetti({ particleCount: 60, angle: 60, spread: 55, origin: { x: 0 } });
-        confetti({ particleCount: 60, angle: 120, spread: 55, origin: { x: 1 } });
-      }, 250);
+        confetti({
+          particleCount: 60,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0 },
+          shapes: ['star'],
+          colors: ['#FFD166', '#FFA570', '#FF758F']
+        });
+        confetti({
+          particleCount: 60,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1 },
+          shapes: ['star'],
+          colors: ['#FFD166', '#FFA570', '#FF758F']
+        });
+      }, 300);
     }
 
     // 複製約會行程文字 (回傳給老闆格式)
     function copyItinerary() {
-      const msg = `💌 報告老闆！葦庭的約會審批單填好囉：\n\n🍽️ 犒賞美食：${planData.food.join('、') || '老闆決定'}\n🎡 放鬆行程：${planData.activity.join('、') || '兜風放鬆 / 窩在家耍廢'}\n📅 約會日期：${planData.date}\n⏰ 控管時段：${planData.time.join('、') || '老闆安排'}\n\n老闆請準時赴約～✨`;
+      const msg = `💌 報告老闆！葦庭的約會審批單填好囉 ⭐：\n\n🍽️ 犒賞美食：${planData.food.join('、') || '老闆決定'}\n🎡 放鬆行程：${planData.activity.join('、') || '兜風放鬆 / 窩在家耍廢'}\n📅 約會日期：${planData.date}\n⏰ 控管時段：${planData.time.join('、') || '老闆安排'}\n\n老闆請準時赴約～✨`;
       
       navigator.clipboard.writeText(msg).then(() => {
-        alert('🎉 行程已成功複製！快回傳給老闆吧～❤️');
+        alert('🎉 行程已成功複製！快回傳給老闆吧～❤️⭐');
       }).catch(() => {
         alert('行程已記錄！');
       });
